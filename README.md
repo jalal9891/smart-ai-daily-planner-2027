@@ -1,0 +1,1 @@
+# smart-ai-daily-planner-2027
