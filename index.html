@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مخططي الذكي</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f5fa;
+      color: #202b45;
+      margin: 0;
+      padding: 30px;
+    }
+    .container {
+      max-width: 750px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px #0001;
+    }
+    h1 { color: #5145cd; }
+    input, button {
+      padding: 12px;
+      margin: 6px 0;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+    input { width: 65%; }
+    button {
+      background: #5145cd;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    li {
+      background: #f3f5fa;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+    }
+    .done { text-decoration: line-through; opacity: .5; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>مخططي الذكي 🤖</h1>
+    <p>نظّم يومك وحقق أهدافك.</p>
+    <input id="task" placeholder="اكتب مهمتك اليومية">
+    <input id="priority" placeholder="الأولوية: 1 أو 2 أو 3" type="number" min="1" max="3">
+    <button onclick="addTask()">إضافة مهمة</button>
+    <h2>مهامي اليومية</h2>
+    <ul id="tasks"></ul>
+  </div>
+  <script>
+    let tasks = [];
+    function addTask() {
+      const name = document.getElementById('task').value.trim();
+      const priority = Number(document.getElementById('priority').value) || 3;
+      if (!name) return;
+      tasks.push({name, priority, done:false});
+      tasks.sort((a,b) => a.priority - b.priority);
+      render();
+      document.getElementById('task').value = '';
+      document.getElementById('priority').value = '';
+    }
+    function render() {
+      document.getElementById('tasks').innerHTML = '';
+      tasks.forEach((task, i) => {
+        const li = document.createElement('li');
+        li.textContent = task.name + ' - الأولوية: ' + task.priority + ' ';
+        const btn = document.createElement('button');
+        btn.textContent = task.done ? 'تمت' : 'إنجاز';
+        btn.onclick = () => { task.done = !task.done; render(); };
+        li.appendChild(btn);
+        document.getElementById('tasks').appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
